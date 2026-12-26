@@ -1,50 +1,60 @@
 
 <x-layouts.app title="Students">
 
-    <h1>Students</h1>
+    <div class="flex flex-col gap-4 mb-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Students</h1>
+            <p class="mt-1 text-sm text-gray-500">
+                View and manage student records.
+            </p>
+        </div>
 
-    <a href="{{ route('students.create') }}" class="btn">
+    <a href="{{ route('students.create') }}" class="inline-flex items-center justify-center bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 cursor-pointer transition">
         Create Student
     </a>
+    </div>
 
-    <div class="form-group" style="margin-top: 20px; margin-bottom: 20px;">
+    <div class="mb-6 w-full sm:max-w-md">
 
-        <label for="student-search">Search Students</label>
+        <label for="student-search" class="block mb-2 text-sm font-medium text-gray-700">Search Students</label>
 
         <input
             type="search"
             id="student-search"
+            class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
             placeholder="Search students..."
         >
     </div>
 
-    <table>
-        <thead>
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-x-auto">
+    <table class="w-full min-w-[750px] text-left text-sm [&_form]:inline-block">
+        <thead class="bg-gray-100 text-gray-700">
             <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap">ID</th>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap">Name</th>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap">Email</th>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap">Phone</th>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap">Actions</th>
             </tr>
         </thead>
 
-        <tbody id="student-table-body">
+        <tbody id="student-table-body" class="divide-y divide-gray-200 [&>tr:hover]:bg-gray-50">
             {{-- Students will be loaded using Fetch API --}}
         </tbody>
     </table>
+    </div>
 
-    <div id="student-pagination" style="margin-top: 15px;">
+    <div id="student-pagination" class="mt-6 flex flex-wrap items-center justify-center gap-3">
 
-        <button type="button" id="student-previous" disabled>
+        <button type="button" id="student-previous" class="px-4 py-2 rounded-md border border-gray-300 bg-white text-sm font-medium text-gray-700 enabled:hover:bg-gray-100 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition" disabled>
             Previous
         </button>
 
-        <span id="student-page">
+        <span id="student-page" class="text-sm font-medium text-gray-600">
             Page 1
         </span>
 
-        <button type="button" id="student-next" disabled>
+        <button type="button" id="student-next" class="px-4 py-2 rounded-md border border-gray-300 bg-white text-sm font-medium text-gray-700 enabled:hover:bg-gray-100 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition" disabled>
             Next
         </button>
 
@@ -128,7 +138,7 @@
 
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="5">
+                        <td colspan="5" class="px-4 py-8 text-center text-gray-500">
                             Unable to load students.
                         </td>
                     </tr>
@@ -162,7 +172,7 @@
 
                 return `
                     <tr>
-                        <td colspan="5">No students found.</td>
+                        <td colspan="5" class="px-4 py-8 text-center text-gray-500">No students found.</td>
                     </tr>
                 `;
             }
@@ -173,17 +183,17 @@
 
                 studentTableRows += `
                     <tr>
-                        <td>${escapeHtml(student.id)}</td>
-                        <td>${escapeHtml(student.name)}</td>
-                        <td>${escapeHtml(student.email)}</td>
-                        <td>${escapeHtml(student.phone)}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-gray-700">${escapeHtml(student.id)}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-gray-700">${escapeHtml(student.name)}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-gray-700">${escapeHtml(student.email)}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-gray-700">${escapeHtml(student.phone)}</td>
 
-                        <td>
-                            <a href="${baseUrl}/${id}">
+                        <td class="px-4 py-3 whitespace-nowrap text-gray-700">
+                            <a href="${baseUrl}/${id}" class="inline-block mr-3 font-medium text-blue-600 hover:underline">
                                 View
                             </a>
 
-                            <a href="${baseUrl}/${id}/edit">
+                            <a href="${baseUrl}/${id}/edit" class="inline-block mr-3 font-medium text-amber-600 hover:underline">
                                 Edit
                             </a>
 
@@ -205,7 +215,7 @@
                                     value="DELETE"
                                 >
 
-                                <button type="submit" class="btn">
+                                <button type="submit" class="inline-flex items-center justify-center bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 cursor-pointer transition">
                                     Delete
                                 </button>
                             </form>

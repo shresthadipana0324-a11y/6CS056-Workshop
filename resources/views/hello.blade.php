@@ -1,14 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello Page</title>
-</head>
+<x-layouts.app title="Hello Page">
 
-<body>
     <h1>Hello from my Blade page! 👋</h1>
 
     <p>This page is connected to a Laravel route.</p>
-</body>
-</html>
+
+    <h1 class="text-3xl font-bold text-blue-600">
+        Tailwind CSS is working!
+    </h1>
+
+</x-layouts.app>

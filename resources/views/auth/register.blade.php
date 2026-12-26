@@ -1,52 +1,82 @@
-<x-layouts.app>
-    <h1>Register</h1>
+<x-layouts.app title="Register">
 
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
+    <div class="w-full max-w-md mx-auto my-8 bg-white border border-gray-200 rounded-lg shadow-sm p-6 sm:p-8">
 
-        <div>
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name"
-                   value="{{ old('name') }}" required>
+        <h1 class="text-2xl font-bold text-gray-900 text-center mb-6">
+            Register
+        </h1>
 
-            @error('name')
-                <p style="color: red;">{{ $message }}</p>
-            @enderror
-        </div>
+        <form method="POST" action="{{ route('register') }}">
+            @csrf
 
-        <div>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email"
-                   value="{{ old('email') }}" required>
+            <x-form-input
+                name="name"
+                label="Name"
+                autocomplete="name"
+                required />
 
-            @error('email')
-                <p style="color: red;">{{ $message }}</p>
-            @enderror
-        </div>
+            <x-form-input
+                name="email"
+                label="Email"
+                type="email"
+                autocomplete="email"
+                required />
 
-        <div>
-            <label for="password">Password</label>
-            <input type="password" id="password"
-                   name="password" required>
+            <div class="mb-4">
 
-            @error('password')
-                <p style="color: red;">{{ $message }}</p>
-            @enderror
-        </div>
+                <label for="password" class="block mb-2 text-sm font-medium text-gray-700">
+                    Password
+                </label>
 
-        <div>
-            <label for="password_confirmation">
-                Confirm Password
-            </label>
-            <input type="password" id="password_confirmation"
-                   name="password_confirmation" required>
-        </div>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       autocomplete="new-password"
+                       required
+                       class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none">
 
-        <button type="submit" class="btn">Register</button>
-    </form>
+                @error('password')
+                    <p class="mt-1 text-sm text-red-600">
+                        {{ $message }}
+                    </p>
+                @enderror
 
-    <p>
-        Already have an account?
-        <a href="{{ route('login') }}">Login</a>
-    </p>
+            </div>
+
+            <div class="mb-4">
+
+                <label for="password_confirmation" class="block mb-2 text-sm font-medium text-gray-700">
+                    Confirm Password
+                </label>
+
+                <input type="password"
+                       id="password_confirmation"
+                       name="password_confirmation"
+                       autocomplete="new-password"
+                       required
+                       class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none">
+
+                @error('password_confirmation')
+                    <p class="mt-1 text-sm text-red-600">
+                        {{ $message }}
+                    </p>
+                @enderror
+
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 cursor-pointer transition">
+                Register
+            </button>
+
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Already have an account?
+            <a href="{{ route('login') }}" class="font-medium text-blue-600 hover:underline">
+                Login
+            </a>
+        </p>
+
+    </div>
+
 </x-layouts.app>
